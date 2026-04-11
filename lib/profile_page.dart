@@ -21,59 +21,66 @@ class HomePage extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.grey[200],
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              /// 🔹 HEADER
-              Container(
-                height: 60,
-                decoration: BoxDecoration(
-                  color: Colors.grey[400],
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Row(
-                  children: const [
-                    SizedBox(width: 18),
-                    CircleAvatar(radius: 7, backgroundColor: Colors.white),
-                    SizedBox(width: 5),
-                    CircleAvatar(radius: 7, backgroundColor: Colors.white),
-                    SizedBox(width: 5),
-                    CircleAvatar(radius: 7, backgroundColor: Colors.white),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            /// 🔹 HEADER (FULL WIDTH)
+            Container(
+              height: 60,
+              width: double.infinity,
+              color: Colors.grey[400],
+              child: Row(
+                children: const [
+                  SizedBox(width: 18),
+                  CircleAvatar(radius: 7, backgroundColor: Colors.white),
+                  SizedBox(width: 5),
+                  CircleAvatar(radius: 7, backgroundColor: Colors.white),
+                  SizedBox(width: 5),
+                  CircleAvatar(radius: 7, backgroundColor: Colors.white),
+                ],
+              ),
+            ),
+
+            /// 🔹 CONTENT (PAKAI PADDING)
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const SizedBox(height: 20),
+
+                    /// 🔹 2 CARD ATAS
+                    Row(
+                      children: [
+                        Expanded(child: buildCard()),
+                        const SizedBox(width: 16),
+                        Expanded(child: buildCard()),
+                      ],
+                    ),
+
+                    const SizedBox(height: 40),
+
+                    /// 🔹 3 MENU BOX
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [buildMenuBox(), buildMenuBox(), buildMenuBox()],
+                    ),
+
+                    const SizedBox(height: 20),
+
+                    /// 🔹 TEXT LIST
+                    buildTextLine(),
+                    buildTextLine(),
+                    buildTextLine(),
+                    const SizedBox(height: 10),
+                    buildLongText(),
+                    buildHalfText(),
                   ],
                 ),
               ),
-
-              const SizedBox(height: 20),
-
-              /// 🔹 2 CARD ATAS
-              Row(
-                children: [
-                  Expanded(child: buildCard()),
-                  const SizedBox(width: 16),
-                  Expanded(child: buildCard()),
-                ],
-              ),
-
-              const SizedBox(height: 40),
-
-              /// 🔹 3 MENU BOX
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [buildMenuBox(), buildMenuBox(), buildMenuBox()],
-              ),
-
-              const SizedBox(height: 20),
-
-              /// 🔹 TEXT LIST
-              buildTextLine(),
-              buildTextLine(),
-              buildTextLine(),
-              const SizedBox(height: 10),
-              buildLongText(),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
@@ -119,6 +126,15 @@ class HomePage extends StatelessWidget {
 
   /// 🔸 TEXT PANJANG
   Widget buildLongText() {
-    return Column(children: List.generate(3, (index) => buildTextLine()));
+    return Column(children: List.generate(2, (index) => buildTextLine()));
+  }
+
+  Widget buildHalfText() {
+    return Row(
+      children: [
+        Expanded(child: buildTextLine()),
+        const SizedBox(width: 185),
+      ],
+    );
   }
 }
